@@ -19,6 +19,16 @@ export default function App() {
     setItems((currentItems) => [...currentItems, item])
   }
 
+  function toggleItem(id) {
+    setItems((currentItems) =>
+      currentItems.map((item) => item.id === id ? { ...item, bought: !item.bought } : item),
+    )
+  }
+
+  function deleteItem(id) {
+    setItems((currentItems) => currentItems.filter((item) => item.id !== id))
+  }
+
   return (
     <main className="app-shell">
       <Header title="Список покупок 2.0" />
@@ -28,7 +38,7 @@ export default function App() {
           <h2 className="panel-title" id="shopping-list-title">Товари</h2>
         </div>
         <FilterButtons />
-        <ShoppingList items={items} />
+        <ShoppingList items={items} onToggle={toggleItem} onDelete={deleteItem} />
         <Summary items={items} />
       </section>
     </main>
