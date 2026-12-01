@@ -34,6 +34,10 @@ export default function App() {
     if (filter === 'bought') return item.bought
     return true
   })
+  const hasBoughtItems = items.some((item) => item.bought)
+  const emptyMessage = filter === 'bought'
+    ? 'Куплених товарів поки немає'
+    : 'Усі товари вже куплені'
 
   function addItem(values) {
     const item = { id: crypto.randomUUID(), ...values, bought: false }
@@ -43,12 +47,26 @@ export default function App() {
 
   function toggleItem(id) {
     setItems((currentItems) =>
-      currentItems.map((item) => item.id === id ? { ...item, bought: !item.bought } : item),
+      currentItems.map((item) => (
+        item.id === id ? { ...item, bought: !item.bought } : item
+      )),
     )
   }
 
   function deleteItem(id) {
     setItems((currentItems) => currentItems.filter((item) => item.id !== id))
+  }
+
+  function changeQuantity(id, step) {
+    setItems((currentItems) => currentItems.map((item) => {
+      if (item.id !== id) return item
+      const quantity = Math.max(1, Math.min(99, item.quantity + step))
+      return { ...item, quantity }
+    }))
+  }
+
+  function clearBought() {
+    setItems((currentItems) => currentItems.filter((item) => !item.bought))
   }
 
   return (
@@ -58,17 +76,23 @@ export default function App() {
       <section className="panel list-panel" aria-labelledby="shopping-list-title">
         <div className="list-header">
           <h2 className="panel-title" id="shopping-list-title">Товари</h2>
+          {hasBoughtItems && (
+            <button className="clear-button" type="button" onClick={clearBought}>
+              Очистити куплені
+            </button>
+          )}
         </div>
         <FilterButtons filter={filter} onFilterChange={setFilter} />
         {visibleItems.length > 0 ? (
-          <ShoppingList items={visibleItems} onToggle={toggleItem} onDelete={deleteItem} />
+          <ShoppingList
+            items={visibleItems}
+            onToggle={toggleItem}
+            onDelete={deleteItem}
+            onQuantityChange={changeQuantity}
+          />
         ) : (
           <p className="empty-state">
-            {items.length === 0
-              ? 'Список порожній — додай перший товар'
-              : filter === 'bought'
-                ? 'Куплених товарів поки немає'
-                : 'Усі товари вже куплені'}
+            {items.length === 0 ? 'Список порожній — додай перший товар' : emptyMessage}
           </p>
         )}
         <Summary items={items} />

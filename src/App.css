@@ -408,11 +408,17 @@ button:disabled {
     padding-inline-start: 30px;
   }
 
-  .summary-separator {
-  color: var(--muted);
-}
+  .summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
 
-.summary-stat {
+  .summary-separator {
+    display: none;
+  }
+
+  .summary-stat {
     flex-direction: column;
   }
 }

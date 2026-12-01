@@ -1,6 +1,6 @@
 import { categoryColors } from '../categories.js'
 
-export default function ShoppingItem({ item, onToggle, onDelete }) {
+export default function ShoppingItem({ item, onToggle, onDelete, onQuantityChange }) {
   return (
     <li className={item.bought ? 'shopping-item is-bought' : 'shopping-item'}>
       <label className="item-label">
@@ -19,7 +19,27 @@ export default function ShoppingItem({ item, onToggle, onDelete }) {
         </span>
       </label>
       <div className="item-actions">
-        <span className="item-quantity">×{item.quantity}</span>
+        <div className="quantity-controls">
+          <button
+            className="quantity-button"
+            type="button"
+            aria-label={`Зменшити кількість: ${item.name}`}
+            disabled={item.quantity <= 1}
+            onClick={() => onQuantityChange(item.id, -1)}
+          >
+            −
+          </button>
+          <span className="item-quantity">{item.quantity}</span>
+          <button
+            className="quantity-button"
+            type="button"
+            aria-label={`Збільшити кількість: ${item.name}`}
+            disabled={item.quantity >= 99}
+            onClick={() => onQuantityChange(item.id, 1)}
+          >
+            +
+          </button>
+        </div>
         <button
           className="delete-button"
           type="button"

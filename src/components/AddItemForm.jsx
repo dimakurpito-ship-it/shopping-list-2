@@ -47,7 +47,7 @@ export default function AddItemForm({ onAdd }) {
               type="text"
               value={name}
               onChange={(event) => setName(event.target.value)}
-              placeholder="Наприклад, молоко"
+              placeholder="Наприклад, рис"
               autoComplete="off"
               required
               aria-invalid={error?.field === 'name'}

@@ -1,6 +1,6 @@
 import ShoppingItem from './ShoppingItem.jsx'
 
-export default function ShoppingList({ items, onToggle, onDelete }) {
+export default function ShoppingList({ items, onToggle, onDelete, onQuantityChange }) {
   return (
     <ul className="shopping-list">
       {items.map((item) => (
@@ -9,6 +9,7 @@ export default function ShoppingList({ items, onToggle, onDelete }) {
           item={item}
           onToggle={onToggle}
           onDelete={onDelete}
+          onQuantityChange={onQuantityChange}
         />
       ))}
     </ul>
