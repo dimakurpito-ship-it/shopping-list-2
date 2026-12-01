@@ -12,12 +12,17 @@ const sampleItems = [
 ]
 
 export default function App() {
-  const [items] = useState(sampleItems)
+  const [items, setItems] = useState(sampleItems)
+
+  function addItem(values) {
+    const item = { id: crypto.randomUUID(), ...values, bought: false }
+    setItems((currentItems) => [...currentItems, item])
+  }
 
   return (
     <main className="app-shell">
       <Header title="Список покупок 2.0" />
-      <AddItemForm />
+      <AddItemForm onAdd={addItem} />
       <section className="panel list-panel" aria-labelledby="shopping-list-title">
         <div className="list-header">
           <h2 className="panel-title" id="shopping-list-title">Товари</h2>
