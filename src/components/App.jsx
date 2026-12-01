@@ -1,19 +1,33 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import AddItemForm from './AddItemForm.jsx'
 import FilterButtons from './FilterButtons.jsx'
 import Header from './Header.jsx'
 import ShoppingList from './ShoppingList.jsx'
 import Summary from './Summary.jsx'
+import '../App.css'
 
-const sampleItems = [
-  { id: 1, name: 'Молоко', quantity: 2, category: 'Молочне', bought: false },
-  { id: 2, name: 'Хліб', quantity: 1, category: 'Хліб і випічка', bought: true },
-  { id: 3, name: 'Яблука', quantity: 6, category: 'Овочі і фрукти', bought: false },
-]
+const storageKey = 'shopping-list-2.items'
+
+function readItems() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey))
+    return Array.isArray(saved) ? saved : []
+  } catch {
+    return []
+  }
+}
 
 export default function App() {
-  const [items, setItems] = useState(sampleItems)
+  const [items, setItems] = useState(readItems)
   const [filter, setFilter] = useState('all')
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(items))
+    } catch (error) {
+      console.warn('Не вдалося зберегти список покупок.', error)
+    }
+  }, [items])
 
   const visibleItems = items.filter((item) => {
     if (filter === 'active') return !item.bought

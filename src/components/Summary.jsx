@@ -5,7 +5,9 @@ export default function Summary({ items }) {
   return (
     <footer className="summary" aria-live="polite">
       <span className="summary-stat"><span>Усього:</span> <strong>{total}</strong></span>
+      <span className="summary-separator" aria-hidden="true"> · </span>
       <span className="summary-stat"><span>Куплено:</span> <strong>{bought}</strong></span>
+      <span className="summary-separator" aria-hidden="true"> · </span>
       <span className="summary-stat"><span>Залишилось:</span> <strong>{total - bought}</strong></span>
     </footer>
   )
