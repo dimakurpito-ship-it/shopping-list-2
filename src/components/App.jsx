@@ -13,10 +13,18 @@ const sampleItems = [
 
 export default function App() {
   const [items, setItems] = useState(sampleItems)
+  const [filter, setFilter] = useState('all')
+
+  const visibleItems = items.filter((item) => {
+    if (filter === 'active') return !item.bought
+    if (filter === 'bought') return item.bought
+    return true
+  })
 
   function addItem(values) {
     const item = { id: crypto.randomUUID(), ...values, bought: false }
     setItems((currentItems) => [...currentItems, item])
+    if (filter === 'bought') setFilter('all')
   }
 
   function toggleItem(id) {
@@ -37,8 +45,18 @@ export default function App() {
         <div className="list-header">
           <h2 className="panel-title" id="shopping-list-title">Товари</h2>
         </div>
-        <FilterButtons />
-        <ShoppingList items={items} onToggle={toggleItem} onDelete={deleteItem} />
+        <FilterButtons filter={filter} onFilterChange={setFilter} />
+        {visibleItems.length > 0 ? (
+          <ShoppingList items={visibleItems} onToggle={toggleItem} onDelete={deleteItem} />
+        ) : (
+          <p className="empty-state">
+            {items.length === 0
+              ? 'Список порожній — додай перший товар'
+              : filter === 'bought'
+                ? 'Куплених товарів поки немає'
+                : 'Усі товари вже куплені'}
+          </p>
+        )}
         <Summary items={items} />
       </section>
     </main>

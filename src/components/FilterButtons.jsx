@@ -1,9 +1,23 @@
-export default function FilterButtons() {
+const filters = [
+  { value: 'all', label: 'Усі' },
+  { value: 'active', label: 'Потрібно купити' },
+  { value: 'bought', label: 'Куплені' },
+]
+
+export default function FilterButtons({ filter, onFilterChange }) {
   return (
     <div className="filters" role="group" aria-label="Фільтр товарів">
-      <button className="filter-button" type="button" aria-pressed="true">Усі</button>
-      <button className="filter-button" type="button">Потрібно купити</button>
-      <button className="filter-button" type="button">Куплені</button>
+      {filters.map(({ value, label }) => (
+        <button
+          className="filter-button"
+          key={value}
+          type="button"
+          aria-pressed={filter === value}
+          onClick={() => onFilterChange(value)}
+        >
+          {label}
+        </button>
+      ))}
     </div>
   )
 }
